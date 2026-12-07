@@ -1,1 +1,187 @@
-https://chatgpt.com/c/6ae54453-68f4-83ec-9839-6fd0c1bfe0e4
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f3ed">
+<title>亞洲旅遊圖釘｜Asia Pinboard</title>
+<style>
+:root {
+  --site-primary: #245b50;
+  --site-on-primary: #ffffff;
+  --site-secondary: #e7b86a;
+  --site-on-secondary: #24352f;
+  --site-background: #f4f3ed;
+  --site-on-background: #202c29;
+  --site-font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --site-font-heading: "Noto Serif TC", "Songti TC", serif;
+  --site-heading-scale: 1;
+  --site-spacing-scale: 1;
+  --site-radius-scale: 1;
+  --site-decoration-opacity: 1;
+  --surface: light-dark(#ffffff, #202a28);
+  --surface-soft: light-dark(#eeeee6, #293532);
+  --ink-muted: light-dark(#6c7973, #b5c0ba);
+  --line: light-dark(#dfe3da, #43514b);
+  --green: #245b50;
+  --gold: #d49b46;
+  --red: #c65d4b;
+  --yellow: #d8a43f;
+  --gray: #78847f;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--site-background); color: var(--site-on-background); font-family: var(--site-font-body); }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.app { min-height: 100vh; background-color: var(--site-background); color: var(--site-on-background); border-radius: 0; overflow: hidden; }
+.topbar { display:flex; align-items:center; justify-content:space-between; padding: 18px clamp(18px,4vw,56px); border-bottom:1px solid var(--line); background:var(--surface); }
+.brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.04em; }
+.brand-mark { width:38px;height:38px;border-radius:50% 50% 50% 8px; transform:rotate(-45deg); display:grid;place-items:center;background:var(--site-primary);color:white;font-size:18px; }
+.brand-mark span { transform:rotate(45deg); }
+.brand small { display:block; color:var(--ink-muted); font-weight:500; letter-spacing:.12em; font-size:10px; margin-top:2px; }
+.top-note { color:var(--ink-muted); font-size:12px; }
+.hero { padding: clamp(28px,5vw,62px) clamp(18px,4vw,56px) 28px; position:relative; }
+.eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.18em; font-size:11px; font-weight:800; }
+h1 { font-family:var(--site-font-heading); font-size:calc(clamp(34px,5vw,58px) * var(--site-heading-scale)); line-height:1.18; margin:12px 0 10px; font-weight:700; letter-spacing:.03em; }
+.hero p { max-width:700px; color:var(--ink-muted); line-height:1.8; margin:0; font-size:14px; }
+.hero-stamp { position:absolute; right:clamp(18px,5vw,70px); top:38px; width:94px;height:94px;border:1px solid var(--site-secondary);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--green);font-family:var(--site-font-heading);font-size:13px;line-height:1.5;transform:rotate(9deg);opacity:.8; }
+.controls { display:flex; gap:10px; flex-wrap:wrap; padding:0 clamp(18px,4vw,56px) 22px; }
+.search-wrap { flex:1 1 230px; position:relative; }
+.search-wrap input { width:100%; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:12px 16px 12px 42px; color:var(--site-on-background); outline:none; }
+.search-icon { position:absolute;left:16px;top:10px;color:var(--ink-muted);font-size:17px; }
+.controls select { min-width:150px; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:11px 16px; color:var(--site-on-background); }
+.layout { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr); gap:18px; padding:0 clamp(18px,4vw,56px) 42px; align-items:stretch; }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:22px; overflow:hidden; }
+.panel-head { display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line); }
+.panel-head h2 { font-size:15px; margin:0; letter-spacing:.06em; }
+.panel-head span { color:var(--ink-muted);font-size:11px; }
+.map-area { min-height:510px; position:relative; overflow:hidden; background:radial-gradient(ellipse at 55% 48%, #e7e9df 0%, #f0f0e9 55%, #f7f6f1 100%); }
+.map-area:before { content:""; position:absolute; inset:0; opacity:.42; background-image:linear-gradient(rgba(36,91,80,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(36,91,80,.08) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent); }
+.map-label { position:absolute; color:#8b9b91; font-size:10px; letter-spacing:.18em; text-transform:uppercase; }
+.land { position:absolute; background:#d8dfd2; opacity:.72; filter:drop-shadow(0 5px 2px rgba(44,70,57,.08)); }
+.land.asia { width:77%;height:62%;left:17%;top:14%;clip-path:polygon(4% 15%,16% 5%,31% 10%,40% 0,53% 8%,62% 5%,71% 17%,91% 20%,98% 39%,88% 52%,79% 48%,72% 68%,60% 64%,53% 84%,40% 76%,31% 88%,24% 68%,12% 65%,7% 45%,0 35%);border-radius:30%; }
+.land.seasia { width:31%;height:19%;left:49%;top:62%;clip-path:polygon(0 10%,18% 0,30% 35%,52% 22%,68% 48%,100% 60%,85% 90%,57% 76%,38% 100%,20% 70%); }
+.land.japan { width:5%;height:20%;left:85%;top:35%;clip-path:polygon(40% 0,80% 20%,70% 47%,100% 66%,55% 100%,25% 76%,0 42%);transform:rotate(18deg); }
+.land.india { width:15%;height:28%;left:35%;top:48%;clip-path:polygon(0 0,100% 0,75% 45%,48% 100%,25% 65%); }
+.pin { position:absolute; transform:translate(-50%,-50%); border:0; background:transparent; padding:0; z-index:2; color:#fff; }
+.pin .dot { display:grid;place-items:center;width:29px;height:29px;border:3px solid #fff;border-radius:50% 50% 50% 7px;transform:rotate(-45deg);background:var(--green);box-shadow:0 3px 12px #29493a55;transition:.2s; }
+.pin .dot b { transform:rotate(45deg);font-size:10px;font-weight:800; }
+.pin:hover .dot,.pin.active .dot { background:var(--gold);transform:rotate(-45deg) scale(1.22); }
+.pin-label { position:absolute;left:20px;top:-3px;white-space:nowrap;color:#42564c;background:#ffffffd9;padding:3px 7px;border-radius:6px;font-size:10px;font-weight:700;box-shadow:0 2px 8px #233b2815; }
+.map-legend { position:absolute;bottom:14px;left:16px;right:16px;display:flex;gap:12px;flex-wrap:wrap;background:#ffffffd9;padding:9px 12px;border-radius:12px;color:#52635a;font-size:10px; }
+.legend-dot { width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:5px; }
+.map-caption { position:absolute;top:16px;left:18px;color:#829187;font-size:10px;letter-spacing:.16em; }
+.detail { min-height:510px; display:flex; flex-direction:column; }
+.detail-top { padding:22px 22px 16px; background:linear-gradient(135deg,var(--surface),var(--surface-soft)); }
+.country-kicker { display:flex;align-items:center;justify-content:space-between;gap:12px; }
+.flag { font-size:30px; }
+.status { font-size:11px;font-weight:800;padding:7px 10px;border-radius:999px;background:#e6eee8;color:#245b50; }
+.status.level2 { background:#fff0d5;color:#946315; }
+.status.level3,.status.level4 { background:#f8e2dc;color:#a43f31; }
+.detail h2 { font-family:var(--site-font-heading);font-size:31px;margin:12px 0 2px; }
+.en-name { color:var(--ink-muted);font-size:11px;letter-spacing:.13em; }
+.summary { font-size:13px;line-height:1.75;color:var(--ink-muted);margin:14px 0 0; }
+.quickfacts { display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:15px 22px;border-bottom:1px solid var(--line); }
+.fact { background:var(--surface-soft);border-radius:12px;padding:11px 12px; }
+.fact small { display:block;color:var(--ink-muted);font-size:10px;margin-bottom:5px; }
+.fact strong { font-size:13px;line-height:1.4; }
+.sections { padding:17px 22px 22px;display:grid;gap:14px; }
+.info-section h3 { margin:0 0 8px;font-size:12px;letter-spacing:.08em;display:flex;align-items:center;gap:7px; }
+.info-section p { margin:0;color:var(--ink-muted);font-size:12px;line-height:1.75; }
+.tags { display:flex;flex-wrap:wrap;gap:6px; }
+.tag { padding:6px 9px;background:var(--surface-soft);border-radius:8px;font-size:11px;color:var(--site-on-background); }
+.detail-links { display:flex;gap:8px;flex-wrap:wrap;margin-top:3px; }
+.detail-links a { color:var(--green);font-size:11px;font-weight:700;text-decoration:none;border-bottom:1px solid #a9bdb1;padding-bottom:2px; }
+.country-list { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;padding:16px clamp(18px,4vw,56px) 42px; }
+.country-chip { border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:10px 11px;text-align:left;color:var(--site-on-background);display:flex;align-items:center;gap:8px;transition:.15s; }
+.country-chip:hover,.country-chip.active { border-color:var(--green);box-shadow:0 4px 14px #29493a12; }
+.country-chip .emoji { font-size:19px; }
+.country-chip strong { display:block;font-size:11px; }
+.country-chip small { color:var(--ink-muted);font-size:9px; }
+.footer { padding:20px clamp(18px,4vw,56px) 30px;background:var(--site-primary);color:#e9f0eb;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;line-height:1.8; }
+.footer a { color:#f4d49a; }
+.disclaimer { max-width:800px;color:#d0dfd5; }
+.empty { grid-column:1/-1;padding:30px;text-align:center;color:var(--ink-muted); }
+@media(max-width:900px){.layout{grid-template-columns:1fr}.map-area{min-height:420px}.detail{min-height:0}.country-list{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-stamp{width:72px;height:72px;font-size:10px;right:20px;top:26px}}
+@media(max-width:560px){.top-note{display:none}.hero{padding-top:30px}.hero-stamp{display:none}.layout{padding-bottom:25px}.map-area{min-height:340px}.country-list{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:28px}.quickfacts{padding-left:16px;padding-right:16px}.sections{padding-left:16px;padding-right:16px}.detail-top{padding-left:16px;padding-right:16px}.land.asia{width:85%;left:9%}.pin-label{font-size:9px}.map-legend{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark"><span>✦</span></div><div>亞洲旅遊圖釘<small>ASIA TRAVEL PINBOARD</small></div></div>
+    <div class="top-note">探索目的地・掌握旅遊情報</div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">✦ YOUR NEXT JOURNEY STARTS HERE</div>
+    <h1>把亞洲，收藏進<br>你的旅行清單。</h1>
+    <p>從簽證門檻、旅遊安全提醒，到必訪景點、在地美食與購物地圖。選一枚圖釘，開始規劃下一趟旅程。</p>
+    <div class="hero-stamp">TRAVEL<br>MORE<br>WORRY LESS</div>
+  </section>
+  <section class="controls" aria-label="搜尋與篩選">
+    <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="搜尋國家、景點、美食或購物地點…" aria-label="搜尋"></div>
+    <select id="visaFilter" aria-label="簽證篩選"><option value="all">所有簽證類型</option><option value="免簽">免簽</option><option value="電子簽證">電子簽證</option><option value="落地簽">落地簽</option><option value="需事先申請">需事先申請</option></select>
+    <select id="safetyFilter" aria-label="安全狀況篩選"><option value="all">所有旅遊警示</option><option value="1">第一級・灰色提醒</option><option value="2">第二級・黃色注意</option><option value="3">第三級・橙色避免前往</option></select>
+  </section>
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head"><h2>亞洲目的地圖釘</h2><span id="pinCount">11 個目的地</span></div>
+      <div class="map-area" id="mapArea">
+        <div class="map-caption">ASIA · DESTINATION MAP</div>
+        <div class="land asia"></div><div class="land seasia"></div><div class="land japan"></div><div class="land india"></div>
+        <span class="map-label" style="left:13%;top:37%">CENTRAL ASIA</span>
+        <span class="map-label" style="left:57%;top:18%">EAST ASIA</span>
+        <span class="map-label" style="left:51%;top:82%">SOUTHEAST ASIA</span>
+        <div id="pins"></div>
+        <div class="map-legend"><span><i class="legend-dot" style="background:#245b50"></i>一般提醒／注意</span><span><i class="legend-dot" style="background:#c65d4b"></i>避免前往</span><span>點選圖釘查看國家資訊</span></div>
+      </div>
+    </section>
+    <section class="panel detail" id="detail" aria-live="polite"></section>
+  </main>
+  <section class="country-list" id="countryList" aria-label="目的地清單"></section>
+  <footer class="footer">
+    <div class="disclaimer"><strong>旅遊前提醒</strong><br>簽證規定會依護照、停留目的、入境口岸及政策調整而變動；本頁以「台灣護照、一般觀光」作為初步整理，僅供規劃參考。安全警示與簽證內容為靜態示範整理，並非即時資料；出發前請再次查看外交部最新公告、航空公司及目的地政府規定。</div>
+    <div>資料整理基準：靜態示範資料（非即時更新）<br><a href="https://www.boca.gov.tw/sp-trwa-list-1-html" target="_blank" rel="noopener">外交部旅遊警示</a>　·　<a href="https://www.boca.gov.tw/" target="_blank" rel="noopener">外交部領事事務局</a></div>
+  </footer>
+</div>
+<script>
+const destinations = [
+ {id:'jp',name:'日本',en:'JAPAN',flag:'🇯🇵',x:86,y:35,level:1,visa:'免簽',stay:'90 天內觀光',season:'春季櫻花／秋季楓葉',summary:'交通便利、城市與自然景觀兼具，適合初次自由行與多次深度旅行。',places:['東京淺草寺','京都清水寺','大阪道頓堀','北海道富良野'],food:['壽司・拉麵','大阪章魚燒','京都抹茶甜點'],shops:['東京新宿／澀谷','大阪心齋橋／梅田','御殿場 Premium Outlets'],note:'留意地震、颱風及大型觀光區人潮；搭乘大眾運輸建議使用交通 IC 卡。',visaNote:'台灣護照短期觀光通常免簽，停留上限以入境審查為準。',visaUrl:'https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html'},
+ {id:'kr',name:'韓國',en:'SOUTH KOREA',flag:'🇰🇷',x:79,y:39,level:1,visa:'免簽',stay:'短期觀光免簽（依規定）',season:'春秋氣候舒適；冬季可賞雪',summary:'流行文化、歷史古蹟與美妝購物集中，首爾、釜山都很適合城市旅行。',places:['首爾景福宮','北村韓屋村','釜山甘川文化村','濟州島城山日出峰'],food:['韓式烤肉','炸雞與辣炒年糕','人蔘雞湯'],shops:['明洞商圈','弘大／延南洞','東大門設計廣場周邊'],note:'確認入境前電子旅行許可或豁免政策是否適用；冬季注意低溫與路面結冰。',visaNote:'短期觀光免簽政策及 K-ETA 豁免期間可能調整，出發前務必確認。',visaUrl:'https://www.visa.go.kr/'},
+ {id:'th',name:'泰國',en:'THAILAND',flag:'🇹🇭',x:56,y:65,level:2,visa:'免簽',stay:'依最新免簽公告確認',season:'11 月至隔年 2 月較涼爽',summary:'寺廟文化、海島度假與夜市美食豐富，曼谷可搭配清邁或南部海島。',places:['曼谷大皇宮','鄭王廟','清邁古城','普吉島海灘'],food:['冬蔭功','泰式炒河粉','芒果糯米飯'],shops:['曼谷暹羅商圈','恰圖恰週末市集','Terminal 21'],note:'外交部列第二級黃色注意；避免邊境敏感地區，留意交通、天候與大型集會。',visaNote:'免簽天數與入境條件可能調整，出發前以泰國官方公告及航空公司資料為準。',visaUrl:'https://www.thaievisa.go.th/'},
+ {id:'vn',name:'越南',en:'VIETNAM',flag:'🇻🇳',x:53,y:59,level:1,visa:'電子簽證',stay:'電子簽證依核發效期',season:'北中南氣候差異大，先確認區域季節',summary:'融合古城、海岸線與咖啡文化，河內、峴港、會安及胡志明市各有特色。',places:['河內還劍湖','下龍灣','會安古鎮','峴港巴拿山'],food:['越南河粉','法國麵包 Bánh mì','越式蛋咖啡'],shops:['河內三十六古街','胡志明市濱城市場','會安夜市'],note:'外交部目前列第一級灰色提醒；注意交通過馬路、扒竊及雨季淹水資訊。',visaNote:'台灣旅客通常須事先申請越南電子簽證，確認入境口岸與效期。',visaUrl:'https://evisa.gov.vn/'},
+ {id:'sg',name:'新加坡',en:'SINGAPORE',flag:'🇸🇬',x:55,y:79,level:1,visa:'免簽',stay:'一般短期訪客依入境核准',season:'全年皆可；午後常有短暫陣雨',summary:'乾淨便利的城市國家，適合親子旅行、美食探索與建築景觀行程。',places:['濱海灣花園','魚尾獅公園','聖淘沙','牛車水'],food:['海南雞飯','叻沙','辣椒螃蟹'],shops:['烏節路','ION Orchard','金沙購物廣場'],note:'遵守公共場所規範與禁菸規定；入境前依規定提交 SG Arrival Card。',visaNote:'台灣護照短期旅遊通常免簽，實際停留期限由入境官核定。',visaUrl:'https://www.ica.gov.sg/enter-transit-depart/entering-singapore'},
+ {id:'my',name:'馬來西亞',en:'MALAYSIA',flag:'🇲🇾',x:51,y:76,level:1,visa:'免簽',stay:'短期觀光免簽（依規定）',season:'全年炎熱潮濕，留意季風雨季',summary:'多元族群與飲食文化交會，吉隆坡、檳城、沙巴適合不同旅行風格。',places:['吉隆坡雙子星塔','檳城喬治市','沙巴神山','馬六甲古城'],food:['椰漿飯','沙嗲','叻沙'],shops:['吉隆坡 Pavilion','Suria KLCC','檳城 Gurney Plaza'],note:'外交部列第一級灰色提醒；沙巴東部沿海部分地區另有第二級注意，行前確認區域警示。',visaNote:'台灣護照短期觀光通常免簽；入境前留意 Malaysia Digital Arrival Card 規定。',visaUrl:'https://imigresen-online.imi.gov.my/mdac/main'},
+ {id:'id',name:'印尼',en:'INDONESIA',flag:'🇮🇩',x:62,y:83,level:2,visa:'落地簽',stay:'常見 30 天，依入境規定',season:'乾季通常約 4–10 月',summary:'海島、火山與文化遺產兼具，峇里島、日惹與龍目島各有玩法。',places:['峇里島烏布','海神廟','婆羅浮屠','科莫多國家公園'],food:['印尼炒飯 Nasi Goreng','沙嗲','巴東牛肉'],shops:['峇里島 Seminyak','烏布藝術市集','雅加達 Grand Indonesia'],note:'外交部列第二級黃色注意；部分巴布亞地區警示較高，火山活動與海象也需留意。',visaNote:'部分旅客可使用落地簽或電子落地簽，資格及費用請以官方移民網站為準。',visaUrl:'https://evisa.imigrasi.go.id/'},
+ {id:'ph',name:'菲律賓',en:'PHILIPPINES',flag:'🇵🇭',x:70,y:62,level:2,visa:'需事先申請',stay:'依核發簽證／入境許可',season:'乾季約 11–5 月；留意颱風季',summary:'海島潛水、自然景觀與西班牙殖民歷史交織，適合海洋與戶外行程。',places:['長灘島白沙灘','巴拉望地下河','宿霧墨寶','馬尼拉西班牙王城'],food:['烤乳豬 Lechon','阿斗波 Adobo','芒果甜點'],shops:['馬尼拉 SM Mall of Asia','Greenbelt','宿霧 Ayala Center'],note:'部分地區安全情勢差異較大，出發前務必查閱外交部各區域警示及當地天候。',visaNote:'台灣旅客入境優惠與簽證政策需依最新官方公告及停留條件確認。',visaUrl:'https://www.immigration.gov.ph/'},
+ {id:'kh',name:'柬埔寨',en:'CAMBODIA',flag:'🇰🇭',x:58,y:59,level:3,visa:'電子簽證',stay:'依核發簽證效期',season:'11 月至隔年 2 月較乾爽',summary:'吳哥窟與高棉文化極具代表性，但目前需特別留意安全警示及行程區域。',places:['吳哥窟','吳哥城','金邊皇宮','洞里薩湖'],food:['高棉 Amok','牛肉 Lok Lak','棕糖甜點'],shops:['暹粒老市場','金邊中央市場','AEON Mall'],note:'外交部列第三級橙色避免前往；柬泰邊境部分省份列第四級，應避免前往。亦須提高海外求職詐騙警覺。',visaNote:'一般觀光常見電子簽證或落地簽選項，請依官方簽證平台確認。',visaUrl:'https://www.evisa.gov.kh/'},
+ {id:'la',name:'寮國',en:'LAOS',flag:'🇱🇦',x:55,y:55,level:3,visa:'電子簽證',stay:'依核發簽證效期',season:'11 月至隔年 2 月較涼爽',summary:'節奏悠緩，以佛寺、湄公河與山城風景為主，適合慢旅行。',places:['龍坡邦古城','光西瀑布','永珍凱旋門','萬榮喀斯特山景'],food:['寮式糯米飯','香草肉末沙拉','河魚料理'],shops:['龍坡邦夜市','永珍早市','手工織品市集'],note:'外交部列第三級橙色避免前往，建議暫緩一般觀光安排，留意官方最新警示。',visaNote:'入境簽證規定依護照及口岸不同，請先查官方電子簽證資訊。',visaUrl:'https://laoevisa.gov.la/'},
+ {id:'in',name:'印度',en:'INDIA',flag:'🇮🇳',x:38,y:56,level:2,visa:'電子簽證',stay:'依核發簽證類別與效期',season:'北印度 10 月至 3 月較舒適',summary:'古文明、宗教建築與地方料理多樣，城市間距離較遠，建議分區深度安排。',places:['泰姬瑪哈陵','齋浦爾琥珀堡','瓦拉納西恆河','喀拉拉回水區'],food:['印度香料咖哩','坦都里烤雞','印度烤餅 Naan'],shops:['德里 Dilli Haat','孟買 Colaba Causeway','齋浦爾 Johari Bazaar'],note:'外交部列第二級黃色注意；鄰近巴基斯坦地區列第三級，應避開高風險邊境。',visaNote:'台灣旅客通常需事先申請印度電子簽證，請確認可用入境口岸及申請條件。',visaUrl:'https://indianvisaonline.gov.in/evisa/tvoa.html'}
+];
+const levels = {1:'第一級・灰色提醒',2:'第二級・黃色注意',3:'第三級・橙色避免前往',4:'第四級・紅色儘速離境'};
+let selected = 'jp';
+const $ = s => document.querySelector(s);
+const listText = arr => arr.map(x=>`<span class="tag">${x}</span>`).join('');
+function statusClass(level){return level===2?'level2':level>=3?'level3':'';}
+function visibleCountries(){
+ const q=$('#search').value.trim().toLowerCase(), vf=$('#visaFilter').value, sf=$('#safetyFilter').value;
+ return destinations.filter(d=>{
+  const hay=[d.name,d.en,d.summary,...d.places,...d.food,...d.shops].join(' ').toLowerCase();
+  return (!q||hay.includes(q))&&(vf==='all'||d.visa===vf)&&(sf==='all'||String(d.level)===sf);
+ });
+}
+function renderDetail(d){
+ $('#detail').innerHTML=`<div class="detail-top"><div class="country-kicker"><span class="flag">${d.flag}</span><span class="status ${statusClass(d.level)}">${levels[d.level]}</span></div><h2>${d.name}</h2><div class="en-name">${d.en}</div><p class="summary">${d.summary}</p></div>
+ <div class="quickfacts"><div class="fact"><small>簽證類型｜台灣護照</small><strong>${d.visa}</strong></div><div class="fact"><small>建議停留資訊</small><strong>${d.stay}</strong></div><div class="fact"><small>旅行季節</small><strong>${d.season}</strong></div><div class="fact"><small>旅遊評估</small><strong>${d.level===1?'一般提醒':d.level===2?'提高警覺':'不建議安排一般觀光'}</strong></div></div>
+ <div class="sections"><div class="info-section"><h3>📍 必訪景點</h3><div class="tags">${listText(d.places)}</div></div><div class="info-section"><h3>🍜 在地飲食</h3><div class="tags">${listText(d.food)}</div></div><div class="info-section"><h3>🛍️ 購物推薦</h3><div class="tags">${listText(d.shops)}</div></div><div class="info-section"><h3>⚑ 旅遊安全提醒</h3><p>${d.note}</p></div><div class="info-section"><h3>✈ 簽證備註</h3><p>${d.visaNote}</p><div class="detail-links"><a href="${d.visaUrl}" target="_blank" rel="noopener">官方簽證資訊 ↗</a><a href="https://www.boca.gov.tw/sp-trwa-list-1-html" target="_blank" rel="noopener">外交部旅遊警示 ↗</a></div></div></div>`;
+}
+function choose(id){selected=id;const d=destinations.find(x=>x.id===id);if(!d)return;renderDetail(d);renderPins();renderList();}
+function renderPins(){const shown=visibleCountries();$('#pins').innerHTML=shown.map(d=>`<button class="pin ${d.id===selected?'active':''}" style="left:${d.x}%;top:${d.y}%" data-id="${d.id}" aria-label="${d.name}"><span class="dot"><b>${d.flag}</b></span><span class="pin-label">${d.name}</span></button>`).join('');$('#pinCount').textContent=`${shown.length} 個目的地`;document.querySelectorAll('.pin').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.id)));}
+function renderList(){const shown=visibleCountries();$('#countryList').innerHTML=shown.length?shown.map(d=>`<button class="country-chip ${d.id===selected?'active':''}" data-id="${d.id}"><span class="emoji">${d.flag}</span><span><strong>${d.name}</strong><small>${d.visa} · ${levels[d.level].split('・')[0]}</small></span></button>`).join(''):'<div class="empty">找不到符合條件的目的地，試試其他關鍵字或篩選條件。</div>';document.querySelectorAll('.country-chip').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.id)));}
+function refresh(){const shown=visibleCountries();if(!shown.some(d=>d.id===selected)){selected=shown[0]?.id||null;}if(selected)renderDetail(destinations.find(d=>d.id===selected));else $('#detail').innerHTML='<div class="empty">目前沒有符合條件的目的地。</div>';renderPins();renderList();}
+$('#search').addEventListener('input',refresh);$('#visaFilter').addEventListener('change',refresh);$('#safetyFilter').addEventListener('change',refresh);
+choose('jp');
+</script>
+</body>
+</html>
